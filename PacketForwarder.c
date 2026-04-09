@@ -102,11 +102,11 @@ int main()
 
             mutable_ip->ttl--;
             mutable_ip->headchecksum = 0;
-            mutable_ip->destIPaddr = server_ips[current_server_index % 2];
+            mutable_ip->destIPaddr = server_ips[current_server_index];
 
             for(int i = 0; i < 6; ++i)
             {
-                mutable_header->dstBuff[i] = server_macs[current_server_index % 2][i];
+                mutable_header->dstBuff[i] = server_macs[current_server_index][i];
             }
 
             mutable_ip->headchecksum = cal_checksum((uint16_t*)mutable_ip, 20);
@@ -117,11 +117,11 @@ int main()
             }
             else
             {
-                printf("successful\n");
+                printf("successful sent to server %d\n", current_server_index);
             }
 
             free(mutable_packet);
-            current_server_index++;
+            current_server_index = (current_server_index + 1) % 2;
         }
     }
 
